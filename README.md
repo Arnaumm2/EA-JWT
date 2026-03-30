@@ -1,3 +1,8 @@
+Exercici de seminari de JWT. En aquest treball s'ha utilitzat IA ChatGPT. S'ha necessitat sobretot en entendre en el frontend en quines capes es necessitava processar el jwt. Pel que fa al backend no s'ha necessitat. Anteriorment al video s'havia pogut afegir un usuari pero en el moment del video ha deixat de funcionar. Implementaré i buscaré la solució posteriorment. 
+
+
+
+
 # Seminario 7 EA — JWT (Arquitectura Profesional)
 
 ¡Bienvenido al **Seminario 7 de Entornos de Aplicaciones (EA)**! Este proyecto demuestra una implementación avanzada y segura de autenticación mediante **JWT (JSON Web Tokens)** utilizando una arquitectura de **Access y Refresh Tokens**, ahora refactorizada siguiendo principios de diseño profesional (Separación de responsabilidades y Configuración Centralizada).
