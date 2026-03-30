@@ -33,4 +33,24 @@ export const authenticateToken = (
 
     return res.status(401).json({ message: "Token inválido" });
   }
-};
+}
+export const authorizeRoles = (...allowedRoles: string[]) => {
+  return (
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) => {
+
+    //Comprovar que hi ha usuari (ja passat per authenticateToken)
+    if (!req.user) {
+      return res.status(401).json({ message: "No autenticat" });
+    }
+
+    //Comprovar si el rol està permès
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ message: "Accés denegat: rol insuficient" });
+    }
+
+    next();
+  };
+  };

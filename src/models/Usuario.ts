@@ -7,8 +7,12 @@ export interface IUsuario {
     email: string;
     password: string;
     organizacion: mongoose.Types.ObjectId | string;
+    role: string;
 }
-
+export enum Role {
+    USER = 'user',
+    ADMIN = 'admin',
+}
 export interface IUsuarioModel extends IUsuario, Document {}
 
 const UsuarioSchema: Schema = new Schema(
@@ -16,7 +20,8 @@ const UsuarioSchema: Schema = new Schema(
         name: { type: String, required: true },
         email: { type: String, required: true, unique: true },
         password: { type: String, required: true },
-        organizacion: { type: Schema.Types.ObjectId, required: true, ref: 'Organizacion' }
+        organizacion: { type: Schema.Types.ObjectId, required: true, ref: 'Organizacion' },
+        role : { type: String, enum: Object.values(Role), default: Role.USER},
     },
     {
         timestamps: true,

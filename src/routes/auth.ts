@@ -2,7 +2,7 @@ import express from 'express';
 import { login, logout, refreshToken, getMe } from '../controllers/auth';
 import Joi from 'joi';
 import { ValidateJoi } from '../middleware/Joi';
-import { authenticateToken } from '../middleware/auth';
+import { authenticateToken, authorizeRoles } from '../middleware/auth';
 
 const router = express.Router();
 
@@ -36,6 +36,9 @@ const loginSchema = Joi.object({
  *               password:
  *                 type: string
  *                 example: "secret123"
+ *              role:
+ *                  type: string
+ *                  example: admin
  *     responses:
  *       200:
  *         description: Login exitoso, devuelve token
@@ -83,5 +86,25 @@ router.post('/refresh', refreshToken);
  *         description: No autorizado
  */
 router.get('/me', authenticateToken, getMe);
+
+/**
+ * @openapi
+ * /auth/admin:
+ *   get:
+ *     summary: Ruta protegida solo para administradores
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Acceso permitido para administradores
+ *       401:
+ *         description: No autorizado
+ *       403:
+ *         description: Acceso denegado
+ */
+router.get('/admin', authenticateToken, authorizeRoles('admin'), (req, res) => {
+    res.status(200).json({ message: 'Accés concedit a administrador' });
+});
 
 export default router;
